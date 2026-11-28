@@ -104,3 +104,14 @@ La revisión del EXIF (`notebooks/revisar_exif.py`) mostró que todas las fotos 
 | Release `modelos-fase3` | `modelos_fase3.zip`: `.pth`, `.keras`, `.onnx` y `.tflite` (FP32, FP16, INT8) |
 
 Resultados principales: ResNet-18 con AMP, F1 macro 0,969 en prueba; AMP bajó la VRAM pico de 4,23 a 1,04 GB; LiteRT INT8 de 11,3 MB (la cuarta parte) sin pérdida de exactitud.
+
+## Retroalimentación del docente: modelos de Hugging Face, estado del arte y video
+
+| Archivo | Qué es |
+|---|---|
+| `notebooks/04_centinela_huggingface_papa_ejecutado.ipynb` | comparación con dos modelos de Hugging Face (MobileNetV2 de PlantVillage y DINOv2-small): sin entrenar, congelados y afinados, con las mismas fotos y partición |
+| `resultados_hf/` | `resultados_hf.json` y las figuras (una por indicador) |
+| `Informe/Estado del arte Centinela Papa.pdf` | estado del arte (imagen, despliegue sin conexión, pronóstico con clima, fusión) |
+| `docs/Presentacion Centinela Papa Proyecto Completo.html` | presentación interactiva de las tres fases para el video ([abrir](https://raw.githack.com/N3UR0SlS/Centinela-Papa/main/docs/Presentacion%20Centinela%20Papa%20Proyecto%20Completo.html)) |
+
+Resultado: el modelo de PlantVillage sin entrenar solo reconoce como papa el 15 % de las fotos de campo; afinado, DINOv2 empata con la MobileNetV3 de la Fase 2 (F1 0,976) pero pesa siete veces más.

@@ -1,0 +1,231 @@
+{
+ "versiones": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "gpu": "Tesla T4",
+ "plantvillage_sin_entrenar": {
+  "pct_reconoce_papa": 0.14527363184079603,
+  "accuracy": 0.8427860696517413,
+  "f1_macro": 0.8160107606562702,
+  "matriz": [
+   [
+    427,
+    11,
+    15
+   ],
+   [
+    0,
+    247,
+    5
+   ],
+   [
+    2,
+    125,
+    173
+   ]
+  ],
+  "top_no_papa": {
+   "Strawberry with Leaf Scorch": 196,
+   "Healthy Blueberry Plant": 194,
+   "Healthy Strawberry Plant": 98,
+   "Tomato with Septoria Leaf Spot": 94,
+   "Apple Scab": 53
+  }
+ },
+ "comparacion": [
+  {
+   "modelo": "MobileNetV2 PlantVillage",
+   "estrategia": "sin entrenar",
+   "f1_test": 0.81601,
+   "acc_test": 0.84279,
+   "parametros_M": 2.27255,
+   "f1_val": null,
+   "dim": null,
+   "minutos": null,
+   "tamano_mb": null,
+   "latencia_cpu_ms": null
+  },
+  {
+   "modelo": "MobileNetV2 PlantVillage",
+   "estrategia": "congelado + logística",
+   "f1_test": 0.95807,
+   "acc_test": 0.96418,
+   "parametros_M": 2.27255,
+   "f1_val": 0.96718,
+   "dim": 1280.0,
+   "minutos": 0.47608,
+   "tamano_mb": 9.3467,
+   "latencia_cpu_ms": 42.27827
+  },
+  {
+   "modelo": "DINOv2-small",
+   "estrategia": "congelado + logística",
+   "f1_test": 0.93709,
+   "acc_test": 0.94527,
+   "parametros_M": 22.05658,
+   "f1_val": 0.9368,
+   "dim": 384.0,
+   "minutos": 0.44505,
+   "tamano_mb": 88.30778,
+   "latencia_cpu_ms": 145.28676
+  },
+  {
+   "modelo": "MobileNetV2 PlantVillage",
+   "estrategia": "afinado",
+   "f1_test": 0.96681,
+   "acc_test": 0.97114,
+   "parametros_M": 2.22772,
+   "f1_val": 0.97913,
+   "dim": null,
+   "minutos": 3.88077,
+   "tamano_mb": 9.16424,
+   "latencia_cpu_ms": 41.34866
+  },
+  {
+   "modelo": "DINOv2-small",
+   "estrategia": "afinado",
+   "f1_test": 0.97627,
+   "acc_test": 0.9801,
+   "parametros_M": 22.05773,
+   "f1_val": 0.98106,
+   "dim": null,
+   "minutos": 5.94632,
+   "tamano_mb": 88.3159,
+   "latencia_cpu_ms": 148.26908
+  },
+  {
+   "modelo": "MobileNetV3-Large (Fase 2)",
+   "estrategia": "afinado",
+   "f1_test": 0.976,
+   "acc_test": 0.98,
+   "parametros_M": 3.0,
+   "f1_val": null,
+   "dim": null,
+   "minutos": null,
+   "tamano_mb": 12.0,
+   "latencia_cpu_ms": null
+  },
+  {
+   "modelo": "ResNet-18 (Fase 3)",
+   "estrategia": "afinado",
+   "f1_test": 0.969,
+   "acc_test": 0.973,
+   "parametros_M": 11.2,
+   "f1_val": null,
+   "dim": null,
+   "minutos": null,
+   "tamano_mb": 44.8,
+   "latencia_cpu_ms": null
+  }
+ ],
+ "historial": {
+  "MobileNetV2 PlantVillage": [
+   {
+    "epoca": 1,
+    "loss_train": 0.33396,
+    "f1_val": 0.97246
+   },
+   {
+    "epoca": 2,
+    "loss_train": 0.27281,
+    "f1_val": 0.97321
+   },
+   {
+    "epoca": 3,
+    "loss_train": 0.27299,
+    "f1_val": 0.97913
+   },
+   {
+    "epoca": 4,
+    "loss_train": 0.25596,
+    "f1_val": 0.95763
+   },
+   {
+    "epoca": 5,
+    "loss_train": 0.24584,
+    "f1_val": 0.97674
+   },
+   {
+    "epoca": 6,
+    "loss_train": 0.23528,
+    "f1_val": 0.96298
+   }
+  ],
+  "DINOv2-small": [
+   {
+    "epoca": 1,
+    "loss_train": 0.43306,
+    "f1_val": 0.97018
+   },
+   {
+    "epoca": 2,
+    "loss_train": 0.26247,
+    "f1_val": 0.97279
+   },
+   {
+    "epoca": 3,
+    "loss_train": 0.25595,
+    "f1_val": 0.96385
+   },
+   {
+    "epoca": 4,
+    "loss_train": 0.25266,
+    "f1_val": 0.97707
+   },
+   {
+    "epoca": 5,
+    "loss_train": 0.24225,
+    "f1_val": 0.97953
+   },
+   {
+    "epoca": 6,
+    "loss_train": 0.2396,
+    "f1_val": 0.97952
+   },
+   {
+    "epoca": 7,
+    "loss_train": 0.22881,
+    "f1_val": 0.98106
+   },
+   {
+    "epoca": 8,
+    "loss_train": 0.22522,
+    "f1_val": 0.98074
+   },
+   {
+    "epoca": 9,
+    "loss_train": 0.22122,
+    "f1_val": 0.98074
+   },
+   {
+    "epoca": 10,
+    "loss_train": 0.21855,
+    "f1_val": 0.98074
+   }
+  ]
+ },
+ "mejor_hf": {
+  "modelo": "DINOv2-small",
+  "estrategia": "afinado",
+  "f1_val": 0.9810635026578188,
+  "f1_test": 0.9762674588784095,
+  "matriz": [
+   [
+    452,
+    0,
+    1
+   ],
+   [
+    0,
+    245,
+    7
+   ],
+   [
+    1,
+    11,
+    288
+   ]
+  ]
+ }
+}
