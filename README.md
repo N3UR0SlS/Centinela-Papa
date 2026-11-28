@@ -91,11 +91,16 @@ Centinela-Papa/
 
 La revisión del EXIF (`notebooks/revisar_exif.py`) mostró que todas las fotos traen fecha y cerca de un tercio trae GPS, así que la clave es (Mbeya, día): cada foto se cruza con el clima diario de NASA POWER. Ojo: la mitad de las entradas de cada zip son archivos `__MACOSX` que no son imágenes, y las clases se fotografiaron en semanas distintas (posible atajo por fecha, medido en el cuaderno de la Fase 1). Las 10 filas del Anexo A se generaron con `notebooks/acoplar_anexo_a.py` y están en `propuesta/anexo_a.csv`.
 
-## Entregables de la Fase 3 (de Colab al campo) - en curso, entrega 4 de diciembre
+## Entregables de la Fase 3 (de Colab al campo) - entrega 4 de diciembre
 
 | Archivo | Qué es |
 |---|---|
-| `notebooks/03_centinela_fase3_papa.ipynb` | pipeline en `tf.data` y `DataLoader`, aumento con CutMix, ResNet-18 con AMP, checkpoints y early stopping, Keras equivalente, exportación `.pth`/`.keras`/`.onnx`, LiteRT FP32/FP16/INT8 y prueba de la API |
+| `notebooks/03_centinela_fase3_papa_ejecutado.ipynb` | cuaderno ejecutado en Colab (T4) con todas las salidas y sus lecturas |
+| `notebooks/03_centinela_fase3_papa.ipynb` | la misma versión sin salidas, con botón para abrir en Colab |
+| `resultados_fase3/` | `resultados_fase3.json` y las figuras |
 | `api/` | rama temporal (GRU de la Fase 2) servida con FastAPI: `servicio_temporal.py`, `gru_hutton.pth`, `escalador_gru.json` |
+| `Informe/Informe Fase 3 Centinela Papa.pdf` | informe técnico de despliegue (4 páginas) |
+| `Informe/Bitacora IA Fase 3 Centinela Papa.pdf` | bitácora de IA (E-11 a E-21) con la auditoría; fuente LaTeX en `Informe/bitacora_fase3/` |
+| Release `modelos-fase3` | `modelos_fase3.zip`: `.pth`, `.keras`, `.onnx` y `.tflite` (FP32, FP16, INT8) |
 
-Los modelos exportados van en el Release `modelos-fase3`.
+Resultados principales: ResNet-18 con AMP, F1 macro 0,969 en prueba; AMP bajó la VRAM pico de 4,23 a 1,04 GB; LiteRT INT8 de 11,3 MB (la cuarta parte) sin pérdida de exactitud.

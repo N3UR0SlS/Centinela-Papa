@@ -1,0 +1,451 @@
+% =====================================================================
+%  Bitácora de IA - Proyecto Centinela
+%  Profundización I: Redes Neuronales - Deep Learning (EA-N-F-004)
+%  Universidad Santo Tomás - Maestría en Ciencia de Datos
+% ---------------------------------------------------------------------
+%  Cómo se usa
+%  1. Se compila con pdfLaTeX, el compilador por omisión de Overleaf
+%     («Nuevo proyecto → Subir proyecto» con este archivo), TeX Live o
+%     MiKTeX. Solo usa paquetes estándar. También compila con XeLaTeX o
+%     LuaLaTeX, pero los símbolos del punto 5 solo se ven con pdfLaTeX.
+%  2. Los integrantes y la fase se escriben una sola vez, en \integrantes
+%     y \fase (más abajo): aparecen en el encabezado de cada página.
+%  3. Cada \pendiente{...} es un texto guía en gris: se reemplaza,
+%     junto con el \pendiente, por el contenido propio.
+%  4. Por cada interacción se copia la ficha E-0 de la sección 3 (de
+%     \begin{ficha} a \end{ficha}) y se cambia su identificador.
+%  5. La salida literal de la IA va en el anexo, dentro de un bloque
+%     Verbatim; una captura de pantalla, con \includegraphics. Con
+%     pdfLaTeX ya se aceptan las flechas, los signos ≥ ≤ ≠ ≈ −, las letras
+%     griegas y las marcas ✓ ✗ ✅ ❌ ⚠ más comunes; si la salida trae
+%     otros símbolos (p. ej., otros emojis), cada uno se sustituye por
+%     su descripción entre corchetes, como [emoji de cohete].
+%  6. Para marcar una casilla, \casilla se cambia por \marcada.
+%  La plantilla en línea, con ejemplos y su lugar en la rúbrica:
+%  https://jotamao1985.github.io/Deep_Learning_Usta/13_Plantilla_Bitacora_IA.html
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  % Símbolos frecuentes en las respuestas de los asistentes de IA
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+  \DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+  \DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+  \DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+  \DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+  \DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+  \DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+  \DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+  \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+  \DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+  \DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+  \DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+  \DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+  \DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+  \DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+  \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+  \DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+  \DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+  \DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+  \DeclareUnicodeCharacter{2714}{\ensuremath{\checkmark}}
+  \DeclareUnicodeCharacter{2705}{\ensuremath{\checkmark}}
+  \DeclareUnicodeCharacter{2717}{\ensuremath{\times}}
+  \DeclareUnicodeCharacter{2718}{\ensuremath{\times}}
+  \DeclareUnicodeCharacter{274C}{\ensuremath{\times}}
+  \DeclareUnicodeCharacter{26A0}{(!)}
+  \DeclareUnicodeCharacter{FE0F}{}
+  \DeclareUnicodeCharacter{2500}{-}
+  \DeclareUnicodeCharacter{2501}{-}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{fvextra}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+
+\definecolor{ustanavy}{HTML}{001A4D}
+\definecolor{ustamorado}{HTML}{3D008D}
+\definecolor{ustarosa}{HTML}{ED1E79}
+\definecolor{guia}{gray}{0.42}
+
+\hypersetup{colorlinks, linkcolor=ustamorado, urlcolor=ustamorado,
+  pdftitle={Bitácora de IA - Proyecto Centinela},
+  pdfsubject={Profundización I: Redes Neuronales - Deep Learning}}
+
+\titleformat{\section}{\Large\bfseries\color{ustanavy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{ustamorado}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{guia}Bitácora de IA - Proyecto Centinela}
+\fancyhead[R]{\small\color{guia}\integrantes\ - \fase}
+\fancyfoot[C]{\small\color{guia}Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Ayudas de la plantilla -----------------------------------------
+\newcommand{\pendiente}[1]{\textcolor{guia}{\textit{(#1)}}}
+
+% ---- Se escriben una sola vez: van en el encabezado de cada página ---
+\newcommand{\integrantes}{Juan Guillermo Montaño Junca}
+\newcommand{\fase}{Fase 3}
+% ----------------------------------------------------------------------
+
+\newcommand{\casilla}{$\square$}
+\newcommand{\marcada}{$\boxtimes$}
+
+% Ficha de dos columnas («Campo - Registro»); continúa en la página
+% siguiente si hace falta. Cada fila: \fila{campo}{registro}.
+\newenvironment{ficha}
+  {\renewcommand{\arraystretch}{1.3}%
+   \begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{0.30\linewidth}
+                     |>{\raggedright\arraybackslash}p{0.62\linewidth}|}
+   \hline
+   \rowcolor{ustamorado!10}\textbf{Campo} & \textbf{Registro} \\ \hline
+   \endhead}
+  {\end{longtable}}
+\newcommand{\fila}[2]{#1 & #2 \\ \hline}
+
+% Tabla de firmas. Cada fila: \firmante{nombre}.
+\newenvironment{firmas}
+  {\renewcommand{\arraystretch}{1.8}%
+   \begin{longtable}{|p{0.36\linewidth}|p{0.34\linewidth}|p{0.19\linewidth}|}
+   \hline
+   \rowcolor{ustamorado!10}\textbf{Integrante} & \textbf{Firma} & \textbf{Fecha} \\ \hline
+   \endhead}
+  {\end{longtable}}
+\newcommand{\firmante}[1]{#1 & & \\ \hline}
+
+\begin{document}
+
+\begin{center}
+  {\small\color{ustamorado}\textsc{Universidad Santo Tomás - Maestría en Ciencia de Datos}}\\[2pt]
+  {\small Profundización I: Redes Neuronales - Deep Learning (EA-N-F-004)}\\[12pt]
+  {\LARGE\bfseries\color{ustanavy} Bitácora de IA - Proyecto Centinela}\\[6pt]
+  {\color{ustarosa}\rule{0.45\linewidth}{1.2pt}}
+\end{center}
+
+Se documentan las interacciones que cambiaron una decisión técnica de la Fase 3. Cada entrada remite a la celda del cuaderno \texttt{notebooks/03\_centinela\_fase3\_papa.ipynb} o al \textit{commit} del repositorio \url{https://github.com/N3UR0SlS/Centinela-Papa}, donde se puede revisar el código antes y después.
+
+A los asistentes no se les compartieron datos personales: las fotos son de un conjunto público de hojas de papa, publicadas sin EXIF ni coordenadas, y el clima es de NASA POWER.
+
+% =====================================================================
+\section{Datos de la entrega}
+
+\begin{ficha}
+\fila{Integrantes}{Juan Guillermo Montaño Junca (entrega individual)}
+\fila{Proyecto}{Centinela de la Papa: alerta temprana de tizón temprano y tardío en papa para técnicos de extensión en Mbeya, Tanzania}
+\fila{Fase}{Fase 3 - Despliegue (de Colab al campo)}
+\fila{Primer identificador de esta fase}{E-11. La bitácora de la Fase 2 (Anexo C de su cuaderno) registró 10 entradas sin numerar; esta fase continúa desde la 11.}
+\fila{Fecha de entrega}{2026-12-04}
+\end{ficha}
+
+% =====================================================================
+\section{Declaración de uso de IA}
+
+\subsection*{Declaración de uso}
+
+Quien firma declara que durante esta fase usó las siguientes herramientas de IA generativa:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Claude (Anthropic), modelo Claude Opus 5.5} $\rightarrow$ para estructurar el cuaderno, escribir el código de los pipelines, el entrenamiento, la traducción a Keras, la exportación y la API, probarlo en CPU antes de Colab y redactar borradores de las lecturas, el informe y esta bitácora.
+  \item \textbf{Gemini en Colab (Google), Gemini 3.5 Flash} $\rightarrow$ para diagnosticar un error de ejecución en la Celda 22 (entrada E-20).
+\end{itemize}
+
+Partes del entregable hechas sin IA: la ejecución completa del cuaderno en Colab con la GPU T4, la revisión de las salidas y las figuras, la detección del error 404 de la Celda 22 y las decisiones de aceptar, modificar o rechazar cada sugerencia.
+
+Quien firma declara también que \textbf{comprende, verificó y puede defender} como propio cada artefacto entregado, y que esta bitácora refleja con honestidad cómo se usaron estas herramientas.
+
+\begin{firmas}
+\firmante{Juan Guillermo Montaño Junca}
+\end{firmas}
+
+% =====================================================================
+\section{Registro de interacciones}
+
+Cada interacción se marca como \textbf{Aceptada, Modificada o Rechazada}. Las horas son de Bogotá (UTC-5). Las entradas E-11 a E-14 ocurrieron en la sesión de trabajo del 2026-11-27 en la noche, antes del primer \textit{commit} de la fase (\texttt{16825ad}, 2026-11-28 00:30); la hora exacta de cada consulta no quedó anotada, y se usa la del \textit{commit} como cota.
+
+\subsection*{E-11 - Diseño de la fase}
+\begin{ficha}
+\fila{ID}{E-11}
+\fila{Fecha y hora}{2026-11-27, noche (antes de 2026-11-28 00:30)}
+\fila{Fase - paso}{F3 - planeación}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Todo el cuaderno - \texttt{16825ad}}
+\fila{Objetivo de la consulta}{Cómo cumplir el requisito de entregar \texttt{.pth} y \texttt{.keras} sin entrenar dos modelos distintos.}
+\fila{Indicación (resumen)}{Elaborar la Fase 3 en el mismo repositorio, con los requisitos de la actividad.}
+\fila{Qué devolvió la IA}{Entrenar una sola ResNet-18 en PyTorch, construir la misma arquitectura en Keras capa por capa y copiarle los pesos; la versión Keras alimenta LiteRT. La GRU de la Fase 2 se sirve por API REST en vez de convertirla.}
+\fila{Datos compartidos con la IA}{Manifiesto y fotos públicas sin EXIF; clima de NASA POWER.}
+\fila{Decisión}{Aceptada}
+\fila{Justificación}{La actividad aclara que \texttt{.pth} y \texttt{.keras} son dos implementaciones equivalentes, no el mismo objeto. Copiar los pesos permite comprobar la equivalencia con una cifra en vez de comparar dos modelos entrenados por separado.}
+\fila{Cómo se verificó}{Celda 16: diferencia máxima de logits PyTorch vs Keras $1{,}43\times10^{-6}$; exactitud y F1 en prueba idénticos (0,973 y 0,969).}
+\fila{Evidencia de origen}{Opcional en Aceptada.}
+\end{ficha}
+
+\subsection*{E-12 - Muestra reducida para la prueba rápida}
+\begin{ficha}
+\fila{ID}{E-12}
+\fila{Fecha y hora}{2026-11-27, noche (antes de 2026-11-28 00:30)}
+\fila{Fase - paso}{F3 - datos (Celda 2)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celda 2 - corregida antes de \texttt{16825ad}}
+\fila{Objetivo de la consulta}{Probar el cuaderno completo en CPU con pocas fotos antes de gastar GPU en Colab.}
+\fila{Indicación (resumen)}{Modo SMOKE con una muestra por partición y clase.}
+\fila{Qué devolvió la IA}{Una línea con \texttt{groupby(...).apply(...)} para tomar las primeras fotos de cada grupo.}
+\fila{Datos compartidos con la IA}{Ninguno adicional.}
+\fila{Decisión}{Modificada}
+\fila{Justificación}{Con la versión actual de pandas, \texttt{groupby.apply} descarta las columnas de agrupación, así que \texttt{split} y \texttt{clase} desaparecían y la celda fallaba con \texttt{AttributeError}. Se cambió por un filtro con \texttt{cumcount()}, que conserva todas las columnas.}
+\fila{Cómo se verificó}{La prueba rápida volvió a correr y armó 72/24/24 fotos por partición, 24/8/8 por clase.}
+\fila{Evidencia de origen}{Anexo, E-12.}
+\end{ficha}
+
+\subsection*{E-13 - Orden del aumento de datos}
+\begin{ficha}
+\fila{ID}{E-13}
+\fila{Fecha y hora}{2026-11-27, noche (antes de 2026-11-28 00:30)}
+\fila{Fase - paso}{F3 - aumento (Celdas 3, 4 y 7)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celdas 3, 4 y 7 - corregidas antes de \texttt{16825ad}}
+\fila{Objetivo de la consulta}{Definir las transformaciones de aumento en los dos frameworks.}
+\fila{Indicación (resumen)}{Al menos cuatro transformaciones justificadas, sin cambiar el tono.}
+\fila{Qué devolvió la IA}{Recorte aleatorio primero y rotación de $\pm25^\circ$ después.}
+\fila{Datos compartidos con la IA}{Ninguno adicional.}
+\fila{Decisión}{Modificada}
+\fila{Justificación}{En la grilla 3×3 varias fotos aumentadas tenían esquinas negras grandes: al rotar después de recortar, el relleno queda dentro de la imagen final y el modelo puede aprender que ``esquinas negras'' es una característica. Rotar primero y recortar después elimina la mayor parte del relleno. Además, el pipeline de \texttt{tf.data} rellenaba por reflexión y el de PyTorch con negro; se igualaron para que los dos pipelines hicieran lo mismo.}
+\fila{Cómo se verificó}{Grilla regenerada (\texttt{f3\_aumento\_grilla.png}): las esquinas vacías pasaron a ser pequeñas y ocasionales.}
+\fila{Evidencia de origen}{Anexo, E-13.}
+\end{ficha}
+
+\subsection*{E-14 - Transformaciones y CutMix}
+\begin{ficha}
+\fila{ID}{E-14}
+\fila{Fecha y hora}{2026-11-27, noche (antes de 2026-11-28 00:30)}
+\fila{Fase - paso}{F3 - aumento (sección 3)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celdas 7 a 10 - \texttt{16825ad}}
+\fila{Objetivo de la consulta}{Elegir la técnica avanzada (Mixup o CutMix) y el ejemplo contraproducente.}
+\fila{Qué devolvió la IA}{CutMix con $\alpha=1$, \texttt{hue=0} en \texttt{ColorJitter} y, como contraejemplo, \texttt{hue=0.5}.}
+\fila{Indicación (resumen)}{Justificar cada transformación para hojas de papa.}
+\fila{Datos compartidos con la IA}{Ninguno adicional.}
+\fila{Decisión}{Aceptada}
+\fila{Justificación}{El síntoma del tizón es el pardo de la lesión; un cambio fuerte de tono lo convierte en verde o morado (figura \texttt{f3\_aumento\_contraproducente.png}). CutMix conserva lesiones reales dentro de la foto mezclada, a diferencia de Mixup, que las vuelve transparentes.}
+\fila{Cómo se verificó}{Celda 10: con aumento + CutMix la pérdida de validación terminó en 0,126 contra 0,161 sin aumento; la exactitud quedó casi igual (0,980 frente a 0,979).}
+\fila{Evidencia de origen}{Opcional en Aceptada.}
+\end{ficha}
+
+\subsection*{E-15 - Configuración del entrenamiento final}
+\begin{ficha}
+\fila{ID}{E-15}
+\fila{Fecha y hora}{2026-11-28 01:06 (revisión de resultados)}
+\fila{Fase - paso}{F3 - entrenamiento en GPU (Celda 13)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celda 13 - \texttt{f44c3e1}}
+\fila{Objetivo de la consulta}{Interpretar el entrenamiento final.}
+\fila{Indicación (resumen)}{Revisar \texttt{resultados\_fase3.json} y el cuaderno ejecutado.}
+\fila{Qué devolvió la IA}{La configuración propuesta (AdamW, lr = 3e-4, paciencia 5 sobre la pérdida de validación) paró en la época 6 con la mejor en la época 1; F1 en prueba 0,969, por debajo del 0,976 de la Fase 2.}
+\fila{Datos compartidos con la IA}{Resultados agregados del cuaderno.}
+\fila{Decisión}{Aceptada, con la limitación declarada}
+\fila{Justificación}{No se reentrena mirando el conjunto de prueba: eso sería ajustar a la prueba. Se reporta el resultado como salió y se declara que lr = 3e-4 es alto para afinar toda la red (la validación oscila, F1 de 0,935 en la época 4). Para una versión siguiente, lr más bajo y early stopping sobre el F1 de validación.}
+\fila{Cómo se verificó}{Historial de la Celda 13 y figura \texttt{f3\_entrenamiento.png}.}
+\fila{Evidencia de origen}{Opcional en Aceptada.}
+\end{ficha}
+
+\subsection*{E-16 - Efecto esperado de \texttt{cache} y \texttt{prefetch} en \texttt{tf.data}}
+\begin{ficha}
+\fila{ID}{E-16}
+\fila{Fecha y hora}{2026-11-28 01:06 (revisión de resultados)}
+\fila{Fase - paso}{F3 - pipeline (Celdas 5 y 6)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Lectura del pipeline - \texttt{f44c3e1}}
+\fila{Objetivo de la consulta}{Comparar los pipelines base y optimizado.}
+\fila{Indicación (resumen)}{Mismo pipeline en los dos frameworks, versión base y optimizada.}
+\fila{Qué devolvió la IA}{El diseño daba por hecho que la versión optimizada (\texttt{cache}, \texttt{AUTOTUNE}, \texttt{prefetch}) sería más rápida en los dos frameworks.}
+\fila{Datos compartidos con la IA}{Resultados agregados del cuaderno.}
+\fila{Decisión}{Rechazada (la expectativa); la lectura se escribió desde la medición}
+\fila{Justificación}{En \texttt{tf.data} la optimizada no fue más rápida (41,0 s frente a 38,7 s por época). Con 2 núcleos en Colab el costo está en el aumento por imagen, no en decodificar un JPEG de 256 px, así que \texttt{cache()} ahorra poco. En \texttt{DataLoader} sí mejoró (31,6 a 22,7 s).}
+\fila{Cómo se verificó}{Celda 5 y figura \texttt{f3\_pipeline\_carga.png}; Celda 6: época real de 26,6 s, entre el máximo (22,7 s) y la suma (29,8 s).}
+\fila{Evidencia de origen}{Anexo, E-16.}
+\end{ficha}
+
+\subsection*{E-17 - Latencia del modelo INT8}
+\begin{ficha}
+\fila{ID}{E-17}
+\fila{Fecha y hora}{2026-11-28 01:06 (revisión de resultados)}
+\fila{Fase - paso}{F3 - optimización para el borde (Celda 21)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Lectura del trade-off - \texttt{f44c3e1}}
+\fila{Objetivo de la consulta}{Elegir el formato para la tablet.}
+\fila{Indicación (resumen)}{Tabla antes/después de tamaño, latencia y calidad.}
+\fila{Qué devolvió la IA}{Que el INT8 ``suele rendir más'' en el procesador de una tablet.}
+\fila{Datos compartidos con la IA}{Resultados agregados del cuaderno.}
+\fila{Decisión}{Modificada}
+\fila{Justificación}{En la CPU de Colab el INT8 no fue el más rápido (59,6 ms frente a 46,5 ms del FP16). La afirmación sobre ARM no se puede comprobar desde Colab, así que no se usa para justificar la elección. El INT8 se elige por tamaño (11,3 MB, la cuarta parte) y por recibir \texttt{uint8} directo de la cámara, con FP16 como plan B si en el dispositivo resultara más lento.}
+\fila{Cómo se verificó}{Celda 21 y figura \texttt{f3\_borde\_tabla.png}.}
+\fila{Evidencia de origen}{Anexo, E-17.}
+\end{ficha}
+
+\subsection*{E-18 - Calidad idéntica en todas las variantes}
+\begin{ficha}
+\fila{ID}{E-18}
+\fila{Fecha y hora}{2026-11-28, después de 01:06}
+\fila{Fase - paso}{F3 - optimización para el borde (Celda 21)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celda 21}
+\fila{Objetivo de la consulta}{Comprobar si es creíble que FP32, FP16 e INT8 den exactamente el mismo F1 (0,96867).}
+\fila{Indicación (resumen)}{Revisar los resultados antes de escribir el informe.}
+\fila{Qué devolvió la IA}{Que un resultado idéntico podía indicar que la cuantización no se aplicó, y una prueba: comparar las probabilidades de FP32 e INT8 y los tipos de tensor del archivo.}
+\fila{Datos compartidos con la IA}{Ninguno adicional.}
+\fila{Decisión}{Aceptada}
+\fila{Justificación}{Un resultado demasiado bueno merece una prueba antes de reportarlo.}
+\fila{Cómo se verificó}{Con los modelos de la prueba rápida: el INT8 tiene tensores \texttt{int8} y entrada \texttt{uint8} con escala 1,0; las probabilidades cambian (diferencia media 0,003, máxima 0,06) pero la clase predicha no. La cuantización es real.}
+\fila{Evidencia de origen}{Opcional en Aceptada.}
+\end{ficha}
+
+\subsection*{E-19 - Descarga de los pesos de la GRU en la Celda 22}
+\begin{ficha}
+\fila{ID}{E-19}
+\fila{Fecha y hora}{Código: antes de 2026-11-28 00:30 (\textit{commit} \texttt{16825ad}). Falla detectada: 2026-11-28 01:02}
+\fila{Fase - paso}{F3 - API REST (Celda 22)}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Celda 22 - \texttt{16825ad} (con la falla) y \texttt{03a9dc6} (corrección)}
+\fila{Objetivo de la consulta}{Probar la API de la rama temporal dentro del cuaderno.}
+\fila{Indicación (resumen)}{Servir la GRU de la Fase 2 por API REST y verificarla.}
+\fila{Qué devolvió la IA}{Una celda que descarga \texttt{servicio\_temporal.py}, \texttt{escalador\_gru.json}, \texttt{gru\_hutton.pth} y \texttt{requirements.txt} desde la carpeta \texttt{api/} del repositorio.}
+\fila{Datos compartidos con la IA}{Capturas de pantalla del error (sin datos personales).}
+\fila{Decisión}{Rechazada (la versión original) y corregida}
+\fila{Justificación}{El \texttt{.gitignore} del repositorio excluye todos los \texttt{*.pth}, así que \texttt{gru\_hutton.pth} nunca se subió. En la prueba local la API funcionaba porque el archivo existía en disco; en Colab la descarga dio \texttt{HTTP Error 404}. Es el caso de la auditoría (sección 4).}
+\fila{Cómo se verificó}{Después de la corrección, la Celda 22 corrió en Colab: probabilidad de la API 0,9994 igual a la calculada a mano, escalador idéntico y código 422 para una ventana de 5 días.}
+\fila{Evidencia de origen}{Anexo, E-19 (código original y capturas).}
+\end{ficha}
+
+\subsection*{E-20 - Diagnóstico de Gemini para el error 404}
+\begin{ficha}
+\fila{ID}{E-20}
+\fila{Fecha y hora}{2026-11-28 01:03}
+\fila{Fase - paso}{F3 - API REST (Celda 22)}
+\fila{Herramienta y modelo}{Gemini en Colab - Gemini 3.5 Flash}
+\fila{Celda o \textit{commit} afectado}{Celda 22, en la sesión de Colab}
+\fila{Objetivo de la consulta}{Explicar el \texttt{HTTP Error 404} (botón ``Explicar error'' de Colab).}
+\fila{Indicación (resumen)}{La que genera Colab a partir del error.}
+\fila{Qué devolvió la IA}{Que alguno de los archivos no estaba disponible en esa ruta y que, además, había que importar \texttt{sys} y \texttt{urllib.request} al inicio de la celda; propuso agregar esas dos líneas.}
+\fila{Datos compartidos con la IA}{El código de la celda y el mensaje de error.}
+\fila{Decisión}{Rechazada (el diagnóstico)}
+\fila{Justificación}{Los dos módulos ya estaban importados en las Celdas 0 y 1, así que el cambio no corregía nada. Tampoco identificó cuál archivo faltaba ni por qué. La celda corrió después porque, mientras tanto, el archivo se subió al repositorio (\texttt{03a9dc6}), no por las importaciones.}
+\fila{Cómo se verificó}{Revisión de las Celdas 0 y 1; descarga directa de los cuatro archivos: solo \texttt{gru\_hutton.pth} respondía 404.}
+\fila{Evidencia de origen}{Anexo, E-20 (captura).}
+\end{ficha}
+
+\subsection*{E-21 - Redacción del anexo de auditoría del cuaderno}
+\begin{ficha}
+\fila{ID}{E-21}
+\fila{Fecha y hora}{Texto: antes de 2026-11-28 00:30 (\texttt{16825ad}). Revisión: 2026-11-28, después de 01:06}
+\fila{Fase - paso}{F3 - Anexo B del cuaderno}
+\fila{Herramienta y modelo}{Claude - Claude Opus 5.5}
+\fila{Celda o \textit{commit} afectado}{Anexo B - \texttt{16825ad} (original) y \texttt{f44c3e1} (corregido)}
+\fila{Objetivo de la consulta}{Resumir los casos de auditoría en el cuaderno.}
+\fila{Indicación (resumen)}{Autoevaluación y anexos del cuaderno.}
+\fila{Qué devolvió la IA}{Un anexo que afirmaba que ``la primera versión'' de la ResNet-18 en Keras usaba \texttt{padding="same"} y que el error se detectó con \texttt{allclose}.}
+\fila{Datos compartidos con la IA}{Ninguno adicional.}
+\fila{Decisión}{Rechazada}
+\fila{Justificación}{No hay evidencia de que esa versión haya existido en este proyecto: el código que se probó ya usaba relleno explícito. Presentarlo como un fallo ocurrido sería inventar el caso de auditoría. Se reescribió como lo que es, una verificación (Celda 17: diferencia 4,18 con \texttt{same} contra 0 con relleno explícito), y el caso de auditoría pasó a ser el real (E-19).}
+\fila{Cómo se verificó}{Comparación del texto con el historial de \textit{commits}.}
+\fila{Evidencia de origen}{Anexo, E-21.}
+\end{ficha}
+
+% =====================================================================
+\section{Auditoría a la IA}
+
+\textbf{Tipo de auditoría:}
+
+\begin{itemize}[leftmargin=1.8em, label={}]
+  \item[\marcada] \textbf{Real:} la IA produjo el fallo durante el proyecto.
+  \item[\casilla] \textbf{Inducida y declarada.}
+\end{itemize}
+
+\subsection*{Ficha del caso}
+
+\begin{ficha}
+\fila{Entrada de la bitácora}{E-19 (con E-20 como segundo diagnóstico fallido del mismo error)}
+\fila{Contexto}{Celda 22: probar dentro del cuaderno la API REST que sirve la GRU de la Fase 2. El código lo escribió Claude y se probó localmente antes de subirlo.}
+\fila{Qué dijo la IA}{Claude: descargar \texttt{gru\_hutton.pth} desde \texttt{api/} del repositorio, dando por hecho que el archivo estaba publicado. Gemini, ante el error: agregar \texttt{import sys} e \texttt{import urllib.request}.}
+\fila{Evidencia de origen}{Anexo, E-19 (código del \textit{commit} \texttt{16825ad} y capturas del error en Colab) y E-20 (captura de Gemini).}
+\fila{Por qué estaba mal}{El \texttt{.gitignore} del proyecto tiene la regla \texttt{*.pth}: \texttt{git add api} incluyó los demás archivos y omitió los pesos sin avisar. La prueba local pasaba porque usaba la carpeta del disco, no la del repositorio; es decir, la prueba no reproducía las condiciones de Colab. El diagnóstico de Gemini se quedó en lo superficial: los módulos ya estaban importados.}
+\fila{Cómo se detectó}{Error de ejecución en Colab: \texttt{HTTPError: HTTP Error 404: Not Found} en la línea de descarga. Se probaron los cuatro enlaces uno por uno: tres respondían 200 y \texttt{gru\_hutton.pth} 404. \texttt{git check-ignore -v api/gru\_hutton.pth} mostró la regla \texttt{.gitignore:7:*.pth}.}
+\fila{Corrección aplicada}{\texttt{git add -f api/gru\_hutton.pth} (60 KB, \textit{commit} \texttt{03a9dc6}) y un respaldo en la Celda 22: si la descarga falla, los pesos se extraen de \texttt{pesos\_fase2.zip}, que el cuaderno ya descarga del Release de la Fase 2.}
+\fila{Reproducción}{No aplica una métrica de decisión: el fallo impide ejecutar la celda, no cambia una predicción. Por eso este caso se ubica en el nivel Autónomo y no en el Estratégico.}
+\fila{Resultado de la medición}{Antes: la Celda 22 se detiene con 404. Después: la API responde 200 en 22 ms con probabilidad 0,9994, igual a la GRU calculada a mano (0,99935); el escalador del JSON coincide con el recalculado; una ventana de 5 días devuelve 422.}
+\fila{Lección}{Una prueba local que pasa no garantiza que el código funcione en otro entorno: hay que probar desde el mismo lugar donde se va a ejecutar (el repositorio publicado, no la carpeta local). Y el botón ``Explicar error'' da una explicación plausible, pero hay que comprobarla contra el código antes de aceptarla.}
+\end{ficha}
+
+% =====================================================================
+\section*{Anexo - Evidencia de origen}
+
+\subsection*{E-12 - Línea original de la muestra reducida}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+man = man.groupby(["split", "clase"], group_keys=False).apply(lambda d: d.head(24 if d.name[0] == "train" else 8)).reset_index(drop=True)
+\end{Verbatim}
+Error en la prueba rápida: \texttt{AttributeError: 'Pandas' object has no attribute 'split'}.
+
+\subsection*{E-13 - Aumento original (PyTorch)}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+AUM_PT = T.Compose([T.RandomResizedCrop(TAM, scale=(0.6, 1.0), antialias=True), T.RandomHorizontalFlip(), T.RandomVerticalFlip(),
+                    T.RandomRotation(25), T.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.15, hue=0.0),
+\end{Verbatim}
+Y en \texttt{tf.data}, aplicada después del recorte:
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+ROT_TF = keras.layers.RandomRotation(25 / 360, fill_mode="reflect", seed=SEMILLA)
+\end{Verbatim}
+
+\subsection*{E-16 - Tabla del diseño en el cuaderno (\texttt{16825ad})}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+| **Optimizado** | `map(AUTOTUNE)` → `cache()` → `shuffle(n)` → `map(aumento, AUTOTUNE)` → `batch` → `prefetch(AUTOTUNE)` | decodificación cacheada en RAM + `num_workers`, `pin_memory`, `prefetch_factor`, `persistent_workers` |
+\end{Verbatim}
+
+\subsection*{E-17 - Texto original de la sección 6 (\texttt{16825ad})}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+La latencia se mide en la CPU de Colab (x86, 1 imagen por llamada, mediana de 100). Es una referencia: en el procesador ARM de una tablet los números absolutos cambian, y es allá donde INT8 suele rendir más.
+\end{Verbatim}
+
+\subsection*{E-19 - Código original de la Celda 22 (\texttt{16825ad}) y error en Colab}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+API_RAW = "https://raw.githubusercontent.com/N3UR0SlS/Centinela-Papa/main/api/"
+for f in ["servicio_temporal.py", "escalador_gru.json", "gru_hutton.pth", "requirements.txt"]:
+    if not os.path.exists(f"api/{f}"): urllib.request.urlretrieve(API_RAW + f, f"api/{f}")
+\end{Verbatim}
+\includegraphics[width=0.8\linewidth]{bitacora/E-19b.png}\\
+{\small Captura del 2026-11-28 01:02 - Google Colab - Celda 22.}
+
+\subsection*{E-20 - Diagnóstico de Gemini}
+\includegraphics[width=\linewidth]{bitacora/E-20.png}\\
+{\small Captura del 2026-11-28 01:03 - Gemini en Colab - Gemini 3.5 Flash.}
+
+\subsection*{E-21 - Texto original del Anexo B del cuaderno (\texttt{16825ad})}
+\begin{Verbatim}[breaklines, breakanywhere, fontsize=\small, frame=single, framesep=2mm]
+1. **Padding en la traducción a Keras (Celda 17).** La primera versión de la ResNet-18 en Keras usaba `padding="same"`. Corría sin errores y la forma de salida era correcta, pero con stride 2 TensorFlow rellena de forma asimétrica y PyTorch de forma simétrica, así que los logits no coincidían. Se detectó con la verificación `allclose` y se corrigió con `ZeroPadding2D` explícito + `padding="valid"`.
+\end{Verbatim}
+
+\end{document}
