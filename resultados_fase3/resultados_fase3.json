@@ -1,0 +1,318 @@
+{
+ "gpu": {
+  "tipo": "Tesla T4",
+  "vram_gb": 15.64,
+  "capacidad": "7.5",
+  "tensor_cores_fp16": true
+ },
+ "versiones": {
+  "torch": "2.14.1+cu130",
+  "tensorflow": "2.21.0",
+  "keras": "3.13.2"
+ },
+ "particion": {
+  "sana": {
+   "train": 2112,
+   "val": 453,
+   "test": 453
+  },
+  "temprano": {
+   "train": 1173,
+   "val": 251,
+   "test": 252
+  },
+  "tardio": {
+   "train": 1401,
+   "val": 300,
+   "test": 300
+  }
+ },
+ "pipeline_carga": [
+  {
+   "framework": "tf.data",
+   "version": "base",
+   "prep_s": 0.257,
+   "epoca1_s": 38.692,
+   "epoca2_s": NaN,
+   "img_por_s": 121.11
+  },
+  {
+   "framework": "tf.data",
+   "version": "optimizado",
+   "prep_s": 0.22,
+   "epoca1_s": 35.91,
+   "epoca2_s": 41.0,
+   "img_por_s": 114.292
+  },
+  {
+   "framework": "DataLoader",
+   "version": "base",
+   "prep_s": 0.0,
+   "epoca1_s": 31.584,
+   "epoca2_s": NaN,
+   "img_por_s": 148.368
+  },
+  {
+   "framework": "DataLoader",
+   "version": "optimizado",
+   "prep_s": 0.0,
+   "epoca1_s": 24.182,
+   "epoca2_s": 22.698,
+   "img_por_s": 206.447
+  }
+ ],
+ "pipeline_solapamiento": [
+  {
+   "version": "base",
+   "t_CPU_carga": 31.584,
+   "t_GPU_computo": 7.073,
+   "t_epoca_real": 40.244,
+   "suma": 38.657,
+   "max": 31.584
+  },
+  {
+   "version": "optimizado",
+   "t_CPU_carga": 22.698,
+   "t_GPU_computo": 7.073,
+   "t_epoca_real": 26.643,
+   "suma": 29.771,
+   "max": 22.698
+  }
+ ],
+ "aumento": {
+  "sin aumento": {
+   "acc_val_final": 0.9790836653386454,
+   "acc_val_max": 0.9800796812749004,
+   "f1_val_final": 0.9767880274626725,
+   "brecha_final": 0.1530495177998784
+  },
+  "con aumento + CutMix": {
+   "acc_val_final": 0.9800796812749004,
+   "acc_val_max": 0.9850597609561753,
+   "f1_val_final": 0.9774059370593213,
+   "brecha_final": -0.3175474188360227
+  }
+ },
+ "amp": [
+  {
+   "precision": "FP32",
+   "vram_antes_gb": 0.017,
+   "vram_pico_gb": 4.2261,
+   "t_epoca_s": 29.2396
+  },
+  {
+   "precision": "AMP (FP16)",
+   "vram_antes_gb": 0.017,
+   "vram_pico_gb": 1.0395,
+   "t_epoca_s": 26.3711
+  }
+ ],
+ "oom": [
+  {
+   "configuracion": "FP32, lote 1024",
+   "lote_efectivo": 1024,
+   "estado": "CUDA out of memory",
+   "vram_pico_gb": NaN,
+   "segundos_paso": NaN
+  },
+  {
+   "configuracion": "FP32, lote 128",
+   "lote_efectivo": 128,
+   "estado": "OK",
+   "vram_pico_gb": 6.069,
+   "segundos_paso": 4.722
+  },
+  {
+   "configuracion": "AMP, lote 128 x 8 pasos (efectivo 1024)",
+   "lote_efectivo": 1024,
+   "estado": "OK",
+   "vram_pico_gb": 1.974,
+   "segundos_paso": 2.748
+  }
+ ],
+ "entrenamiento": {
+  "historial": [
+   {
+    "epoca": 1,
+    "loss_train": 0.63996,
+    "loss_val": 0.12912,
+    "acc_val": 0.9761,
+    "f1_val": 0.97326,
+    "t_epoca_s": 26.34104,
+    "vram_pico_gb": 0.60629
+   },
+   {
+    "epoca": 2,
+    "loss_train": 0.57219,
+    "loss_val": 0.19169,
+    "acc_val": 0.96713,
+    "f1_val": 0.96228,
+    "t_epoca_s": 29.65319,
+    "vram_pico_gb": 0.65427
+   },
+   {
+    "epoca": 3,
+    "loss_train": 0.53205,
+    "loss_val": 0.15962,
+    "acc_val": 0.97311,
+    "f1_val": 0.97104,
+    "t_epoca_s": 29.13404,
+    "vram_pico_gb": 0.65427
+   },
+   {
+    "epoca": 4,
+    "loss_train": 0.52483,
+    "loss_val": 0.23071,
+    "acc_val": 0.94323,
+    "f1_val": 0.93478,
+    "t_epoca_s": 25.0596,
+    "vram_pico_gb": 0.65427
+   },
+   {
+    "epoca": 5,
+    "loss_train": 0.49912,
+    "loss_val": 0.1509,
+    "acc_val": 0.96514,
+    "f1_val": 0.95963,
+    "t_epoca_s": 24.66674,
+    "vram_pico_gb": 0.65427
+   },
+   {
+    "epoca": 6,
+    "loss_train": 0.48864,
+    "loss_val": 0.15145,
+    "acc_val": 0.97211,
+    "f1_val": 0.96803,
+    "t_epoca_s": 24.94105,
+    "vram_pico_gb": 0.65427
+   }
+  ],
+  "usar_aumento": true,
+  "mejor_epoca": 1,
+  "minutos": 2.9277137676874796
+ },
+ "reanudar": {
+  "checkpoint": "resnet18_ep05.pt",
+  "epoca": 5,
+  "loss_guardada": 0.1509014517068863,
+  "loss_recalculada": 0.1509014517068863
+ },
+ "test_pytorch": {
+  "accuracy": 0.9731343283582089,
+  "f1_macro": 0.9686701240810516,
+  "matriz": [
+   [
+    451,
+    0,
+    2
+   ],
+   [
+    2,
+    242,
+    8
+   ],
+   [
+    2,
+    13,
+    285
+   ]
+  ]
+ },
+ "keras": {
+  "dif_max_logits": 1.430511474609375e-06,
+  "allclose_1e4": true,
+  "accuracy": 0.9731343283582089,
+  "f1_macro": 0.9686701240810516,
+  "parametros_pt": 11178051
+ },
+ "auditoria_padding": {
+  "dif_same": 4.1771016120910645,
+  "dif_explicito": 0.0
+ },
+ "exportacion": {
+  "pth_ok": true,
+  "keras_ok": true,
+  "onnx_allclose": {
+   "1": [
+    true,
+    5.960464477539062e-07
+   ],
+   "4": [
+    true,
+    1.1920928955078125e-06
+   ]
+  },
+  "tam_mb": {
+   "pth": 44.791115,
+   "keras": 45.043369,
+   "onnx": 44.778499
+  }
+ },
+ "auditoria_onnx": {
+  "archivos_mb": {
+   "por_defecto.onnx": 0.09,
+   "por_defecto.onnx.data": 44.69
+  },
+  "forma_entrada": "[2, 3, 224, 224]"
+ },
+ "borde": [
+  {
+   "formato": "PyTorch FP32 (.pth, CPU)",
+   "tamano_mb": 44.79112,
+   "latencia_ms": 53.95192,
+   "accuracy": 0.97313,
+   "f1_macro": 0.96867,
+   "vs_FP32_tamano": 1.00165,
+   "vs_FP32_F1": 0.0
+  },
+  {
+   "formato": "ONNX Runtime FP32 (.onnx)",
+   "tamano_mb": 44.7785,
+   "latencia_ms": 34.55774,
+   "accuracy": 0.97313,
+   "f1_macro": 0.96867,
+   "vs_FP32_tamano": 1.00137,
+   "vs_FP32_F1": 0.0
+  },
+  {
+   "formato": "LiteRT FP32 (entrada float32)",
+   "tamano_mb": 44.71713,
+   "latencia_ms": 65.93427,
+   "accuracy": 0.97313,
+   "f1_macro": 0.96867,
+   "vs_FP32_tamano": 1.0,
+   "vs_FP32_F1": 0.0
+  },
+  {
+   "formato": "LiteRT FP16 (entrada float32)",
+   "tamano_mb": 22.38166,
+   "latencia_ms": 46.50517,
+   "accuracy": 0.97313,
+   "f1_macro": 0.96867,
+   "vs_FP32_tamano": 0.50052,
+   "vs_FP32_F1": 0.0
+  },
+  {
+   "formato": "LiteRT INT8 (entrada uint8)",
+   "tamano_mb": 11.32974,
+   "latencia_ms": 59.55364,
+   "accuracy": 0.97313,
+   "f1_macro": 0.96867,
+   "vs_FP32_tamano": 0.25336,
+   "vs_FP32_F1": 0.0
+  }
+ ],
+ "api": {
+  "respuesta": {
+   "fecha_corte": "2023-01-30",
+   "probabilidad_hutton_3d": 0.9994,
+   "alerta": true,
+   "umbral": 0.51,
+   "mensaje": "Riesgo de tizón tardío en los próximos 3 días: priorizar visitas.",
+   "nota": "Apoyo a la decisión. La decisión final la toma el técnico."
+  },
+  "ms": 22.27554599994619,
+  "prob_directa": 0.9993534684181213,
+  "codigo_ventana_incompleta": 422
+ }
+}
