@@ -100,7 +100,7 @@ La revisión del EXIF (`notebooks/revisar_exif.py`) mostró que todas las fotos 
 | `resultados_fase3/` | `resultados_fase3.json` y las figuras |
 | `api/` | rama temporal (GRU de la Fase 2) servida con FastAPI: `servicio_temporal.py`, `gru_hutton.pth`, `escalador_gru.json` |
 | `Informe/Informe Fase 3 Centinela Papa.pdf` | informe técnico de despliegue (4 páginas) |
-| `Informe/Bitacora IA Fase 3 Centinela Papa.pdf` | bitácora de IA (E-11 a E-21) con la auditoría, también en `.docx` |
+| `Informe/Bitacora IA Fase 3 Centinela Papa.pdf` | bitácora de IA (E-11 a E-22) con la auditoría, también en `.docx` |
 | Release `modelos-fase3` | `modelos_fase3.zip`: `.pth`, `.keras`, `.onnx` y `.tflite` (FP32, FP16, INT8) |
 
 Resultados principales: ResNet-18 con AMP, F1 macro 0,969 en prueba; AMP bajó la VRAM pico de 4,23 a 1,04 GB; LiteRT INT8 de 11,3 MB (la cuarta parte) sin pérdida de exactitud.
