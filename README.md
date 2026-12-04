@@ -112,6 +112,6 @@ Resultados principales: ResNet-18 con AMP, F1 macro 0,969 en prueba; AMP bajó l
 | `notebooks/04_centinela_huggingface_papa_ejecutado.ipynb` | comparación con dos modelos de Hugging Face (MobileNetV2 de PlantVillage y DINOv2-small): sin entrenar, congelados y afinados, con las mismas fotos y partición |
 | `resultados_hf/` | `resultados_hf.json` y las figuras (una por indicador) |
 | `Informe/Estado del arte Centinela Papa.pdf` | estado del arte (imagen, despliegue sin conexión, pronóstico con clima, fusión) |
-| `docs/Presentacion Centinela Papa Proyecto Completo.html` | presentación interactiva de las tres fases para el video ([abrir](https://raw.githack.com/N3UR0SlS/Centinela-Papa/main/docs/Presentacion%20Centinela%20Papa%20Proyecto%20Completo.html)) |
+| `docs/Presentacion Fase 3 Centinela Papa.html` | presentación del video de la Fase 3, organizada por las preguntas C1 a C6 ([abrir](https://raw.githack.com/N3UR0SlS/Centinela-Papa/main/docs/Presentacion%20Fase%203%20Centinela%20Papa.html)) |
 
 Resultado: el modelo de PlantVillage sin entrenar solo reconoce como papa el 15 % de las fotos de campo; afinado, DINOv2 empata con la MobileNetV3 de la Fase 2 (F1 0,976) pero pesa siete veces más.
